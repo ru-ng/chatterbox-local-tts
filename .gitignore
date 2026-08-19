@@ -1,0 +1,16 @@
+# Virtual environment
+chatterbox-env/
+
+# Generated / working audio and scripts (not for public repo)
+*.wav
+*.mp3
+voice_samples/
+output/
+scripts/
+
+# OS cruft
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
