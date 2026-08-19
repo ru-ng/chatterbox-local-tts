@@ -12,6 +12,10 @@ Considered and passed on:
 
 ## Setup
 
+Runs on Mac (Apple Silicon via MPS) and Windows (CPU, or CUDA if an NVIDIA GPU is present) — device is auto-detected.
+
+### macOS
+
 ```bash
 # Install Homebrew if you don't already have it (check first: brew --version)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -40,9 +44,40 @@ pip install peft            # silences a diffusers deprecation warning, optional
 brew install ffmpeg
 ```
 
-Runs on Mac (Apple Silicon via MPS) and Windows (CPU, or CUDA if an NVIDIA GPU is present) — device is auto-detected.
+### Windows
 
-**Manual steps (not terminal commands):**
+```bat
+:: Install Python 3.11 manually from python.org
+:: IMPORTANT: tick "Add python.exe to PATH" during install, or python won't be found later
+:: Download from: https://www.python.org/downloads/
+
+python --version   :: should print Python 3.11.x
+
+:: Clone the project
+git clone https://github.com/ru-ng/chatterbox-local-tts.git Chatterbox
+cd Chatterbox
+mkdir voice_samples    :: reference voice clips go here
+mkdir scripts           :: your script files go here (gitignored)
+
+:: Create an isolated Python environment for this project
+python -m venv chatterbox-env
+chatterbox-env\Scripts\activate.bat   :: activates it — prompt should show (chatterbox-env)
+                                        :: must be re-run every time you open a new Command Prompt
+
+:: Install required packages
+pip install setuptools      :: fixes a known "NoneType not callable" watermarker error
+pip install chatterbox-tts  :: the TTS library itself
+pip install peft            :: clears a deprecation warning, optional but recommended
+
+:: Optional — only needed if voice samples are .mp3/.m4a instead of .wav
+:: No one-line installer on Windows — download manually from https://ffmpeg.org/download.html
+:: then add the ffmpeg\bin folder to your system PATH
+```
+
+Alternative: if you have [Chocolatey](https://chocolatey.org/) and admin rights, `choco install python311 ffmpeg -y` installs Python and ffmpeg (with PATH set up automatically) in one step, skipping the manual python.org download and the ffmpeg PATH step above.
+
+### Manual steps (both platforms, not terminal commands)
+
 1. Copy voice reference clips into `Chatterbox/voice_samples/`
 2. Create your script file (e.g. `script.txt`) in `Chatterbox/scripts/`
 
@@ -59,11 +94,18 @@ pytest test_generate_audio.py
 
 ### Returning to the project later
 
-Every time you come back in a new terminal window, re-activate the venv before running anything:
+Every time you come back in a new terminal window, re-activate the venv before running anything.
 
+**macOS:**
 ```bash
 cd ~/Chatterbox
 source chatterbox-env/bin/activate   # prompt should show (chatterbox-env)
+```
+
+**Windows:**
+```bat
+cd Chatterbox
+chatterbox-env\Scripts\activate.bat
 ```
 
 ## Usage
