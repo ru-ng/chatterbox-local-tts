@@ -83,6 +83,14 @@ Speaker tags support:
 - **Raw parameter overrides**: `[exaggeration=1.0, cfg_weight=0.6]`
 - **Both, mixed**: raw overrides win on conflict with a named preset
 
+The `OUTPUT:` line also takes an optional mode flag controlling what gets saved:
+- `OUTPUT: filename.wav` — stitched file only (default)
+- `OUTPUT: filename.wav [individual]` — one `line{N}_{speaker}.wav` per line, no stitched file
+- `OUTPUT: filename.wav [stitched]` — same as the default, stitched file only
+- `OUTPUT: filename.wav [individual, stitched]` or `[both]` — both
+
+Re-running with the same `OUTPUT:` filename silently overwrites the existing file — this is intentional, not a bug, so re-generating a line doesn't leave stale versions lying around.
+
 Default generation params: `exaggeration=0.7, cfg_weight=0.8, temperature=0.5, repetition_penalty=1.5` (repetition penalty raised from Chatterbox's default ~1.2 to fix an observed phrase-repeating glitch).
 
 The script validates that the script file exists, every voice file referenced in `VOICES:` exists on disk, and every speaker used in `SCRIPT:` has a matching `VOICES:` entry — it fails fast with a clear error before loading the model.
