@@ -48,6 +48,15 @@ Runs on Mac (Apple Silicon via MPS) and Windows (CPU, or CUDA if an NVIDIA GPU i
 
 The first run downloads model weights (~a few GB), one-time only.
 
+### Running tests
+
+Covers the script-parsing and path-validation logic (not the TTS generation itself):
+
+```bash
+pip install pytest
+pytest test_generate_audio.py
+```
+
 ### Returning to the project later
 
 Every time you come back in a new terminal window, re-activate the venv before running anything:
